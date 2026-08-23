@@ -29,28 +29,28 @@ fn biosLogFn(
                 VgaColor.light_cyan.toArgb(),
                 VgaColor.black.toArgb(),
             );
-            term.print("DBUG");
+            term.print(" DBUG");
         },
         .info => {
             term.setColor(
                 VgaColor.light_blue.toArgb(),
                 VgaColor.black.toArgb(),
             );
-            term.print("INFO");
+            term.print(" INFO");
         },
         .warn => {
             term.setColor(
                 VgaColor.light_magenta.toArgb(),
                 VgaColor.black.toArgb(),
             );
-            term.print("WARN");
+            term.print(" WARN");
         },
         .err => {
             term.setColor(
                 VgaColor.light_red.toArgb(),
                 VgaColor.black.toArgb(),
             );
-            term.print("ERR ");
+            term.print("ERROR");
         },
     }
 
