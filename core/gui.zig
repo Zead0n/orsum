@@ -1,6 +1,13 @@
 const std = @import("std");
 const fonts = @import("bitfont.zig").fonts;
 
+pub const Rgba = struct {
+    red: u8,
+    green: u8,
+    blue: u8,
+    alpha: u8,
+};
+
 pub const Gui = struct {
     id: u32,
     pitch: u32,
@@ -39,8 +46,8 @@ pub const Gui = struct {
                 const pixel_x = (x * self.char_width) + cx;
                 const pixel_y = (y * self.char_height) + cy;
 
-                const shift: u3 = @truncate(7 - cx);
-                const bit: u8 = (font_glyph[cy] >> shift) & 1;
+                // const shift: u3 = @truncate(7 - cx);
+                const bit: u8 = (font_glyph[cy] >> (7 - cx)) & 1;
 
                 if (bit == 0) {
                     self.putPixel(pixel_x, pixel_y, bg);
@@ -52,8 +59,8 @@ pub const Gui = struct {
     }
 
     pub fn colorBackground(self: @This(), bg: u32) void {
-        for (0..self.width) |x| {
-            for (0..self.height) |y|
+        for (0..self.height) |y| {
+            for (0..self.width) |x|
                 self.putPixel(x, y, bg);
         }
     }
