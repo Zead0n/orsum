@@ -1,5 +1,5 @@
 {
-  description = "Nix flake for developing orsus";
+  description = "Nix flake for developing orsum";
 
   inputs.nixpkgs.url = "github:nixos/nixpkgs?ref=nixos-unstable";
 
